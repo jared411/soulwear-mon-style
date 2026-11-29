@@ -59,6 +59,6 @@
     <p>&copy; 2026 SOULWEAR MON STYLE. All rights reserved.</p>
   </div>
 </footer>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("sw.js")); }</script>
+<script>(function(){if(!("serviceWorker" in navigator))return;var hadController=!!navigator.serviceWorker.controller,reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadController&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.update();}).catch(function(){});});})();</script>
 </body>
 </html>

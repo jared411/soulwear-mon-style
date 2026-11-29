@@ -1,6 +1,6 @@
 // SOULWEAR service worker: network first, so products and changes show up straight away.
 // Falls back to the last saved copy when there is no signal.
-const CACHE = "soulwear-v1";
+const CACHE = "soulwear-v2";
 const SHELL = [
   "index.html", "styles.css", "app.js", "config.js", "products.json",
   "terms.html", "privacy.html", "returns.html",
