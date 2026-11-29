@@ -97,5 +97,31 @@
 
 <script src="config.js"></script>
 <script src="admin.js"></script>
+<script>
+(function () {
+  // "Show / Hide" for password boxes, so you can check what you typed
+  document.querySelectorAll('input[type="password"]').forEach(function (inp) {
+    if (inp.dataset.eye) return;
+    inp.dataset.eye = "1";
+    var wrap = document.createElement("div");
+    wrap.style.position = "relative";
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    inp.style.paddingRight = "62px";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Show";
+    b.setAttribute("aria-label", "Show password");
+    b.style.cssText = "position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#b8862b;font:700 12px sans-serif;cursor:pointer;padding:6px 8px;width:auto";
+    b.onclick = function () {
+      var showing = inp.type === "password";
+      inp.type = showing ? "text" : "password";
+      b.textContent = showing ? "Hide" : "Show";
+      b.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    };
+    wrap.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>
