@@ -1,11 +1,7 @@
-// SOULWEAR service worker: network first, so products and changes show up straight away.
-// Falls back to the last saved copy when there is no signal.
-const CACHE = "soulwear-v2";
-const SHELL = [
-  "index.html", "styles.css", "app.js", "config.js", "products.json",
-  "terms.html", "privacy.html", "returns.html",
-  "assets/logo.png", "assets/icon-192.png", "assets/icon-512.png"
-];
+// SOULWEAR: installs the app, keeps a saved copy for slow or no connection.
+// Live data (/api) is never saved, and the app never sticks on the splash logo.
+const CACHE = "soulwear-v3";
+const SHELL = ["index.html", "styles.css", "app.js", "config.js", "products.json", "terms.html", "privacy.html", "returns.html", "assets/logo.png", "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -23,17 +19,18 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin || url.pathname.startsWith("/api/")) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
 
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match("index.html")))
-  );
+  event.respondWith(new Promise((resolve) => {
+    // Slow connection: after 4 seconds, use the saved copy instead of waiting forever
+    const timer = setTimeout(() => caches.match(req).then((hit) => hit && resolve(hit)), 4000);
+    fetch(req).then((res) => {
+      clearTimeout(timer);
+      if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone()));
+      resolve(res);
+    }).catch(() => {
+      clearTimeout(timer);
+      caches.match(req).then((hit) => resolve(hit || caches.match("index.html")));
+    });
+  }));
 });
