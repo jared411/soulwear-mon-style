@@ -5,7 +5,7 @@
   --panel:#141414;
   --line:#2a2a2a;
   --white:#fff;
-  --muted:#bdbdbd;
+  --muted:#ffffff;
   --gold:#f5c93a;
   --gold-hi:#ffe68a;
   --gold-lo:#c9a02e;
@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:'Montserrat',system-ui,sans-serif;background:var(--black);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--black);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiasedtext-shadow:0 0 4px #000,0 0 8px rgba(0,0,0,.8)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{width:var(--wrap);margin:0 auto}
@@ -24,8 +24,8 @@ a{color:inherit;text-decoration:none}
 .display{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
 .gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
-.block{padding:96px 0;background:var(--black)}
-.block.alt{background:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.block{padding:96px 0;background:transparent}
+.block.alt{background:rgba(10,10,10,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .heading{text-align:center;margin-bottom:48px}
 .heading .display{font-size:clamp(2rem,5vw,3.2rem)}
 .heading .muted{margin-top:10px}
@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}
 .social{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 
 /* Footer */
-footer{background:#000;border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);font-size:.85rem}
+footer{background:rgba(0,0,0,.6);border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);font-size:.85rem}
 .foot-logo{height:70px;width:auto;margin:0 auto 18px;opacity:.9}
 
 /* Phones */
@@ -220,4 +220,8 @@ button.cat{background:transparent;color:var(--white);cursor:pointer;width:100%}
 .slide-nav.next{right:8px}
 
 /* Faint SOULWEAR crest behind the whole page (decorative only) */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/logo.png) center 40%/min(80vw,620px) no-repeat;opacity:.5}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/crest.png) center 40%/min(70vw,460px) no-repeat;opacity:.5}
+
+/* Links to other websites (WhatsApp, social): turn gold when pressed or selected */
+a[href^="http"]:not(.btn):active,a[href^="http"]:not(.btn):focus{color:var(--gold-hi)}
+a.btn[href^="http"]:active,a.btn[href^="http"]:focus{background:var(--gold-grad);color:#000;border-color:transparent}
