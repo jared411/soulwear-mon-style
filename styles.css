@@ -139,7 +139,7 @@ button.cat{background:transparent;color:var(--white);cursor:pointer;width:100%}
 .cart-btn:hover{background:rgba(212,175,55,.12)}
 
 .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-20px 0 36px}
-.filter-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 20px;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;font-weight:600;cursor:pointer;transition:.2s}
+.filter-btn{background:transparent;border:1px solid var(--line);color:#fff;padding:10px 20px;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;font-weight:800;cursor:pointer;transition:.2s}
 .filter-btn:hover{color:var(--white);border-color:var(--gold-lo)}
 .filter-btn.is-on{background:var(--gold-grad);color:#000;border-color:transparent}
 
