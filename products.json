@@ -147,6 +147,29 @@
       ],
       "active": true,
       "sort": 0
+    },
+    {
+      "id": "6f139464-b549-4a3e-b058-b661d56afeab",
+      "category": "jerseys",
+      "name": "Jersey",
+      "description": "With your preferred name printed and it comes with a short",
+      "price": 3,
+      "stock": null,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "colour": "Black & White",
+          "image": "assets/products/6f139464-b549-4a3e-b058-b661d56afeab/1798197725858-9a21b5.jpg"
+        }
+      ],
+      "active": true,
+      "sort": 0
     }
   ]
 }
