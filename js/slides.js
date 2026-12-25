@@ -51,10 +51,8 @@
   // Mouse: hold on the look for 4 seconds after the pointer arrives.
   box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(); });
   // Phone/tablet: a tap holds on the look for 4 seconds.
-  box.addEventListener("click", function (e) {
-    if (e.target.closest && (e.target.closest(".slide-dots") || e.target.closest(".slide-nav"))) return;
-    if (window.matchMedia && window.matchMedia("(hover: none)").matches) hold();
-  });
+  // Phone/tablet: touching the slideshow holds on the look for 4 seconds.
+  box.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") hold(); });
 
   show(0);
   restart();
