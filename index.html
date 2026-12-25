@@ -34,13 +34,29 @@
 </header>
 
 <section class="hero">
-  <div class="wrap hero-inner">
+  <div class="wrap hero-inner hero-split">
+    <div class="hero-text">
     <p class="eyebrow">SOULWEAR MON STYLE</p>
-    <h1 class="display">YOU GOT IT<br><span class="gold">WE GOT IT</span></h1>
-    <p class="lead">Premium streetwear for people who lead their own style. Hoodies, T-shirts and jerseys, made to last.</p>
-    <div class="cta">
-      <a class="btn" href="#shop">Shop the collection</a>
-      <a class="btn ghost" href="#order">Order on WhatsApp</a>
+        <h1 class="display">YOU GOT IT<br><span class="gold">WE GOT IT</span></h1>
+        <p class="lead">Premium streetwear for people who lead their own style. Hoodies, T-shirts and jerseys, made to last.</p>
+        <div class="cta">
+          <a class="btn" href="#shop">Shop the collection</a>
+          <a class="btn ghost" href="#order">Order on WhatsApp</a>
+        </div>
+    </div>
+    <div class="hero-slides" aria-label="SOULWEAR looks">
+      <img class="on" src="assets/hero-slides/look-1.webp" width="720" height="960" alt="Model in a black SOULWEAR jersey with purple and gold details">
+      <img src="assets/hero-slides/look-2.webp" width="720" height="960" alt="Model in a black SOULWEAR hoodie with the gold crest" loading="lazy">
+      <img src="assets/hero-slides/look-3.webp" width="720" height="960" alt="Model in a white SOULWEAR jersey with gold trim" loading="lazy">
+      <img src="assets/hero-slides/look-4.webp" width="720" height="960" alt="Model in a navy SOULWEAR jersey with mint trim" loading="lazy">
+      <img src="assets/hero-slides/look-5.webp" width="720" height="960" alt="Model in a navy SOULWEAR jersey with mint trim" loading="lazy">
+      <img src="assets/hero-slides/look-6.webp" width="720" height="960" alt="Model in a black SOULWEAR hoodie with gold crest" loading="lazy">
+      <img src="assets/hero-slides/look-7.webp" width="720" height="960" alt="Model in a grey SOULWEAR hoodie with gold crest" loading="lazy">
+      <img src="assets/hero-slides/look-8.webp" width="720" height="960" alt="Model in a brown SOULWEAR hoodie with gold crest" loading="lazy">
+      <img src="assets/hero-slides/look-9.webp" width="720" height="960" alt="Model in a cream SOULWEAR hoodie with brown crest" loading="lazy">
+      <img src="assets/hero-slides/look-10.webp" width="720" height="960" alt="Model in a grey SOULWEAR hoodie with gold crest, dark backdrop" loading="lazy">
+      <img src="assets/hero-slides/look-11.webp" width="720" height="960" alt="Model in a white SOULWEAR jersey with gold trim" loading="lazy">
+      <div class="slide-dots"></div>
     </div>
   </div>
 </section>
@@ -163,6 +179,7 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="js/slides.js" defer></script>
 <script>(function(){if(!("serviceWorker" in navigator))return;var hadController=!!navigator.serviceWorker.controller,reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadController&&!reloaded){reloaded=true;location.reload();}});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.update();}).catch(function(){});});})();</script>
 
 </body>
