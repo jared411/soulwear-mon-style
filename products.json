@@ -170,6 +170,29 @@
       ],
       "active": true,
       "sort": 0
+    },
+    {
+      "id": "2109596b-c1a7-4c3f-b4b6-5ecc6ea03e0e",
+      "category": "hoodies",
+      "name": "SOULWEAR HOODIE",
+      "description": "",
+      "price": 3000,
+      "stock": 2,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "colour": "Black",
+          "image": "assets/products/2109596b-c1a7-4c3f-b4b6-5ecc6ea03e0e/1798215410373-5aa07a.jpg"
+        }
+      ],
+      "active": true,
+      "sort": 0
     }
   ]
 }
