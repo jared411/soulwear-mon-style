@@ -205,7 +205,8 @@ button.cat{background:transparent;color:var(--white);cursor:pointer;width:100%}
 /* Hero: text on the left, looks slideshow on the right (desktop) */
 .hero-split{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
 .hero-slides{position:relative;display:block;width:100%;max-width:300px;justify-self:center;margin-top:8px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#111}
-.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.hero-slides{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hero-slides img{-webkit-touch-callout:none;-webkit-user-drag:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .hero-slides img.on{opacity:1}
 .slide-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:9px;z-index:2}
 .slide-dots button{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);padding:0;cursor:pointer}
