@@ -175,7 +175,7 @@
       "id": "2109596b-c1a7-4c3f-b4b6-5ecc6ea03e0e",
       "category": "hoodies",
       "name": "SOULWEAR HOODIE",
-      "description": "",
+      "description": "Heavyweight hoodie with the SOULWEAR crest embroidered on the chest and a gold-tipped drawstring.",
       "price": 3000,
       "stock": 2,
       "sizes": [
@@ -192,7 +192,7 @@
         }
       ],
       "active": true,
-      "sort": 4
+      "sort": 1
     }
   ]
 }
