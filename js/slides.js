@@ -1,6 +1,6 @@
 // Looks slideshow in the hero. Keeps moving on its own every 2 seconds.
 // Computer: holds on a look for 4 seconds while the pointer is over it.
-// Phone: once touched, it stays on that look until the person swipes, taps an arrow or taps a dot.
+// Phone: when the finger lifts, it moves on to the next look (swipe right goes back).
 // People who ask for less motion get no automatic movement.
 (function () {
   var box = document.querySelector(".hero-slides");
@@ -62,12 +62,15 @@
     touchLocked = true;
     startX = e.clientX;
   });
+  // Finger lifted: swipe left/right moves that way, a tap or any other release moves to the next look.
   box.addEventListener("pointerup", function (e) {
     if (e.pointerType === "mouse" || startX === null) return;
     var dx = e.clientX - startX;
     startX = null;
+    touchLocked = false;
     if (e.target.closest && (e.target.closest(".slide-dots") || e.target.closest(".slide-nav"))) return;
-    if (Math.abs(dx) > 40) moveTo(dx < 0 ? current + 1 : current - 1);
+    if (dx > 40) moveTo(current - 1);
+    else moveTo(current + 1);
   });
   // If the browser takes the touch to scroll the page, let the slideshow carry on.
   box.addEventListener("pointercancel", function () { touchLocked = false; startX = null; });
