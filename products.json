@@ -151,10 +151,10 @@
     {
       "id": "6f139464-b549-4a3e-b058-b661d56afeab",
       "category": "jerseys",
-      "name": "Soulwear Jersey",
+      "name": "SOULWEAR JERSEY",
       "description": "With your preferred name printed and it comes with a short",
       "price": 1200,
-      "stock": null,
+      "stock": 3,
       "sizes": [
         "S",
         "M",
