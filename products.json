@@ -101,6 +101,29 @@
       ],
       "active": true,
       "sort": 0
+    },
+    {
+      "id": "a31d3f95-adf6-4be7-885d-2a82ff3028b6",
+      "category": "tshirts",
+      "name": "Jersey",
+      "description": "With your preferred name printed and it comes with a short.",
+      "price": 1200,
+      "stock": 2,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "colour": "Navy & Mint",
+          "image": "assets/products/a31d3f95-adf6-4be7-885d-2a82ff3028b6/1798197559706-88ca13.jpg"
+        }
+      ],
+      "active": true,
+      "sort": 0
     }
   ]
 }
