@@ -5,7 +5,16 @@
   const flash = (el, ok, text) => { el.className = "msg " + (ok ? "ok" : "err"); el.textContent = text; };
 
   let products = [];
+  let catDesc = {};           // saved description for each category
   let meta = { currency: "KES", sizes: C.sizes };
+
+  // Same order the website uses: categories together, then by the sort number
+  function sortedForDisplay(list) {
+    const catOrder = [];
+    list.forEach((p) => { if (!catOrder.includes(p.category)) catOrder.push(p.category); });
+    return [...list].sort((a, b) => catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || (a.sort || 0) - (b.sort || 0));
+  }
+  const inCategory = (cat) => sortedForDisplay(products).filter((p) => p.category === cat);
 
   // Small wrapper around the admin API
   async function api(path, options = {}) {
@@ -101,8 +110,16 @@
 
   // ---------- Save the whole list ----------
   async function saveList(list) {
-    await call("products", { method: "PUT", body: { products: list } });
+    await call("products", { method: "PUT", body: { products: list, categoryDescriptions: catDesc } });
     products = list;
+  }
+
+  // Save a new order for one category (sort numbers become 0, 1, 2 ...)
+  async function saveCategoryOrder(ordered) {
+    const pos = {};
+    ordered.forEach((p, i) => { pos[p.id] = i; });
+    await saveList(products.map((p) => (pos[p.id] !== undefined ? { ...p, sort: pos[p.id] } : p)));
+    loadProducts();
   }
 
   // ---------- Product list ----------
@@ -110,6 +127,7 @@
     try {
       const data = await call("products");
       products = data.products || [];
+      catDesc = data.categoryDescriptions || {};
       meta = { currency: data.currency || "KES", sizes: data.sizes || C.sizes };
     } catch (err) {
       $("products-body").innerHTML = `<tr><td colspan="6">Could not load products: ${esc(err.message)}</td></tr>`;
@@ -117,15 +135,17 @@
     }
     if (!products.length) { $("products-body").innerHTML = `<tr><td colspan="6">No products yet. Tap "Add product".</td></tr>`; return; }
     const cat = { hoodies: "Hoodies", tshirts: "T-shirts", jerseys: "Jerseys" };
-    $("products-body").innerHTML = products.map((p) => {
+    $("products-body").innerHTML = sortedForDisplay(products).map((p) => {
       const thumb = (p.variants && p.variants[0] && p.variants[0].image) || "";
-      return `<tr>
+      return `<tr draggable="true" data-id="${esc(p.id)}" data-cat="${esc(p.category)}">
         <td><div style="display:flex;gap:12px;align-items:center">${thumb ? `<img class="thumbs" src="${esc(thumb)}" alt="">` : ""}<div><strong>${esc(p.name)}</strong><br><small class="muted">${(p.variants || []).length} colour(s)</small></div></div></td>
         <td>${esc(cat[p.category] || p.category)}</td>
         <td>${p.price == null ? "On WhatsApp" : "KES " + Number(p.price).toLocaleString()}</td>
         <td>${p.stock == null ? "Not set" : p.stock}</td>
         <td>${p.active ? "Yes" : "No"}</td>
         <td><div class="actions">
+          <button class="btn small ghost" data-up="${esc(p.id)}" title="Move up">&#9650;</button>
+          <button class="btn small ghost" data-down="${esc(p.id)}" title="Move down">&#9660;</button>
           <button class="btn small ghost" data-edit="${esc(p.id)}">Edit</button>
           <button class="btn small ghost" data-toggle="${esc(p.id)}">${p.active ? "Hide" : "Show"}</button>
           <button class="btn small danger" data-del="${esc(p.id)}">Delete</button>
@@ -137,7 +157,16 @@
   $("products-body").addEventListener("click", async (e) => {
     const t = e.target;
     try {
-      if (t.dataset.edit) openForm(products.find((p) => p.id === t.dataset.edit));
+      if (t.dataset.up || t.dataset.down) {
+        const id = t.dataset.up || t.dataset.down;
+        const cat = products.find((p) => p.id === id).category;
+        const list = inCategory(cat);
+        const i = list.findIndex((p) => p.id === id);
+        const j = t.dataset.up ? i - 1 : i + 1;
+        if (j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]];
+        await saveCategoryOrder(list);
+      } else if (t.dataset.edit) openForm(products.find((p) => p.id === t.dataset.edit));
       else if (t.dataset.toggle) {
         const next = products.map((p) => (p.id === t.dataset.toggle ? { ...p, active: !p.active } : p));
         await saveList(next);
@@ -149,6 +178,37 @@
           loadProducts();
         }
       }
+    } catch (err) { alert(err.message); }
+  });
+
+  // Drag a product up or down inside its own category
+  let dragId = null;
+  $("products-body").addEventListener("dragstart", (e) => {
+    const tr = e.target.closest && e.target.closest("tr[data-id]");
+    if (!tr) return;
+    dragId = tr.dataset.id;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", dragId);
+  });
+  $("products-body").addEventListener("dragover", (e) => {
+    const tr = e.target.closest && e.target.closest("tr[data-id]");
+    if (!tr || !dragId) return;
+    const dragged = products.find((p) => p.id === dragId);
+    if (dragged && dragged.category === tr.dataset.cat) e.preventDefault();
+  });
+  $("products-body").addEventListener("drop", async (e) => {
+    const tr = e.target.closest && e.target.closest("tr[data-id]");
+    if (!tr || !dragId) return;
+    e.preventDefault();
+    const targetId = tr.dataset.id;
+    const dragged = products.find((p) => p.id === dragId);
+    dragId = null;
+    if (!dragged || dragged.id === targetId || dragged.category !== tr.dataset.cat) return;
+    try {
+      const list = inCategory(dragged.category).filter((p) => p.id !== dragged.id);
+      const at = list.findIndex((p) => p.id === targetId);
+      list.splice(at, 0, dragged);
+      await saveCategoryOrder(list);
     } catch (err) { alert(err.message); }
   });
 
@@ -172,6 +232,7 @@
     } else {
       $("pf-title").textContent = "Add product";
       $("pf-id").value = "";
+      $("pf-desc").value = catDesc[$("pf-category").value] || "";
       $("pf-sizes").value = (meta.sizes || C.sizes).join(", ");
       $("pf-active").checked = true;
       variantRow();
@@ -180,6 +241,10 @@
     $("product-form").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("new-product").addEventListener("click", () => openForm(null));
+  // New product: the description for that category fills in automatically
+  $("pf-category").addEventListener("change", () => {
+    if (!$("pf-id").value) $("pf-desc").value = catDesc[$("pf-category").value] || "";
+  });
   $("pf-cancel").addEventListener("click", () => $("product-form").classList.add("hidden"));
 
   $("product-form").addEventListener("submit", async (e) => {
@@ -227,6 +292,13 @@
         sort: parseInt($("pf-sort").value || "0", 10),
       };
       const exists = products.some((p) => p.id === id);
+      if (!exists) {
+        // New product goes to the end of its own category
+        const inCat = products.filter((p) => p.category === product.category);
+        product.sort = inCat.length ? Math.max(...inCat.map((p) => p.sort || 0)) + 1 : 0;
+      }
+      // Remember this description as the default for the category
+      if (product.description) catDesc[product.category] = product.description;
       const next = exists ? products.map((p) => (p.id === id ? product : p)) : [...products, product];
       await saveList(next);
 

@@ -54,6 +54,11 @@ module.exports = async function handler(req, res) {
       }
       const current = await readProducts();
       const data = { ...current.data, products };
+      if (body.categoryDescriptions && typeof body.categoryDescriptions === "object") {
+        const cd = {};
+        for (const c of CATEGORIES) if (typeof body.categoryDescriptions[c] === "string") cd[c] = clean(body.categoryDescriptions[c], 500);
+        data.categoryDescriptions = cd;
+      }
       await writeProducts(data, current.sha, `Update products (${products.length})`);
       return send(res, 200, { ok: true });
     }
