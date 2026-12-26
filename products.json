@@ -31,7 +31,7 @@
         }
       ],
       "active": true,
-      "sort": 5
+      "sort": 2
     },
     {
       "id": "9896ea02-0185-4a31-b19b-b911aab55588",
@@ -54,7 +54,7 @@
         }
       ],
       "active": true,
-      "sort": 1
+      "sort": 0
     },
     {
       "id": "e1cd9e55-4bdf-4f1e-90de-4c3cda4795e5",
@@ -77,7 +77,7 @@
         }
       ],
       "active": true,
-      "sort": 2
+      "sort": 3
     },
     {
       "id": "9891e20d-adbb-4725-9a55-a607a97909ec",
@@ -194,5 +194,6 @@
       "active": true,
       "sort": 1
     }
-  ]
+  ],
+  "categoryDescriptions": {}
 }
