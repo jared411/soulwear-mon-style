@@ -233,6 +233,12 @@
     .then((r) => r.json())
     .then((json) => {
       products = (json.products || []).map(normalise).filter((p) => p.active);
+      // Keep each category together (in the order categories first appear), then by the sort number
+      var catOrder = [];
+      products.forEach(function (p) { if (catOrder.indexOf(p.category) === -1) catOrder.push(p.category); });
+      products.sort(function (a, b) {
+        return catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || (a.sort || 0) - (b.sort || 0);
+      });
       renderProducts("all");
     })
     .catch(() => {
